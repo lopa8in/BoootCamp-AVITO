@@ -5,7 +5,7 @@ mlruns/
 mlartifacts/
 
 catboost_info/
-
+.vscode/
 models/
 *.cbm
 *.pkl
