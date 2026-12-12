@@ -21,3 +21,16 @@ __pycache__/
 .DS_Store
 
 .env
+
+optuna.db
+
+data/
+
+sample_submission.csv
+
+optuna.db-*
+
+*submission*.csv
+*submission*.txt
+
+pack_submission.py
