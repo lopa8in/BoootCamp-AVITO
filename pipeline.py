@@ -283,3 +283,49 @@ class DropColumns(BaseEstimator, TransformerMixin):
         df = X.copy()
 
         return df.drop(columns=self.columns)
+    
+
+class UserPriceDistance(BaseEstimator, TransformerMixin):
+
+    '''Данный класс берет модуль от признака price_vs_user_logcat_median_7d'''
+
+    def fit(self, X, y=None):
+        return self
+    
+    def transform(self, X):
+        df = X.copy()
+
+        df ['user_price_distance'] = df['price_vs_user_logcat_median_7d'].abs()
+        return df
+    
+
+class RankUserPriceDistance(BaseEstimator, TransformerMixin):
+
+    '''Данный класс берет ранг в окне search_id по user_price_distance'''
+
+    def fit(self, X, y=None):
+        return self
+    
+    def transform(self, X):
+        df = X.copy()
+
+        rank_user_price_distance = df.groupby('search_id')['user_price_distance'].rank(pct=True)
+        df['rank_user_price_distance'] = rank_user_price_distance
+
+        return df
+    
+
+class UserItemViews7dUserItemHoursSinceView(BaseEstimator, TransformerMixin):
+
+    '''Данный класс определяет заинтересованность пользователя в объявлении
+        отношением количествов просмотров за 7 дней и последним пего просмотром'''
+
+    def fit(self, X, y=None):
+        return self
+    
+    def transform(self, X):
+        df = X.copy()
+
+        df['user_fixation'] = df['user_item_views_7d']/(1+df['user_item_hours_since_view'])
+        df.loc[df['user_item_views_7d'] == 0, 'user_fixation'] = 0
+        return df
